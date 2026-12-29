@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinical Research — The Sauna Protocol</title>
+<meta name="description" content="The short and long term health benefits of sauna heat therapy — evidence, in plain language. Citations on every claim.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0d0b;
+    --surface:#171411;
+    --surface-2:#1f1b17;
+    --line:#2a2520;
+    --text:#f3ece2;
+    --muted:#b8ac9d;
+    --accent:#e8743b;
+    --accent-2:#f4a261;
+    --science:#7dd3c0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em}
+  a{color:var(--science);text-decoration:none;transition:color .15s}
+  a:hover{color:var(--accent-2)}
+  .container{max-width:880px;margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(15,13,11,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1120px;margin:0 auto;padding:0 24px}
+  .logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;display:flex;align-items:center;gap:.55rem;color:var(--text)}
+  .logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  .logo span.sub{color:var(--muted);font-family:'Inter',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-left:.4rem}
+  .nav-links{display:flex;gap:1.6rem;font-size:.92rem;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{background:var(--accent);color:#1a1208;font-weight:600;padding:.55rem 1.1rem;border-radius:999px;font-size:.9rem;transition:transform .15s ease,background .15s}
+  .nav-cta:hover{background:var(--accent-2);transform:translateY(-1px)}
+  @media(max-width:820px){.nav-links{display:none}}
+
+  .hero{padding:72px 0 56px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:-160px;right:-120px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(125,211,192,.14),transparent 65%);pointer-events:none}
+  .eyebrow{color:var(--accent-2);text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:600;margin-bottom:1.1rem}
+  h1{font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.12;max-width:20ch}
+  h1 em{font-style:italic;color:var(--science)}
+  .hero .lede{margin-top:1.3rem;font-size:1.05rem;color:var(--muted);max-width:60ch}
+  .mark{display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;margin-top:1.4rem}
+  .mark .tick{color:var(--accent-2)}
+
+  main{padding:48px 0 64px}
+  h2.section{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;margin:2.6rem 0 1rem;padding-top:1.4rem;border-top:2px solid var(--accent)}
+  h2.section:first-of-type{margin-top:0;padding-top:0;border-top:none}
+  p{color:var(--text);font-size:1.02rem;margin-bottom:1.1rem;line-height:1.75}
+  sup{line-height:0;margin-left:.15em}
+  sup a{font-size:.78em;text-decoration:none;color:var(--science)}
+  ol.refs{font-size:.9rem;color:var(--muted);padding-left:1.5rem;margin-top:1rem}
+  ol.refs li{margin-bottom:.55rem;overflow-wrap:anywhere;line-height:1.55}
+  ol.refs a{color:var(--science)}
+  .callout{background:linear-gradient(135deg,rgba(232,116,59,.12),rgba(244,162,97,.05));border:1px solid rgba(232,116,59,.35);border-radius:var(--radius);padding:1.4rem 1.5rem;margin:1.6rem 0;display:flex;gap:1rem;align-items:flex-start}
+  .callout .icon{font-size:1.4rem;line-height:1}
+  .callout h3{font-size:1rem;margin-bottom:.3rem;color:var(--accent-2)}
+  .callout p{color:var(--text);font-size:.92rem;margin:0}
+  .back{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);font-size:.9rem;margin-bottom:1.4rem}
+  .back:hover{color:var(--accent-2)}
+
+  footer{padding:2.4rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+  footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+  .disclaimer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding:1.6rem 0;line-height:1.5}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="dot"></span>The Sauna Protocol<span class="sub">Heat · Evidence · Recovery</span></a>
+    <div class="nav-links">
+      <a href="index.html#types">Sauna Types</a>
+      <a href="index.html#reviews">Recommendations</a>
+      <a href="index.html#science">Science &amp; Research</a>
+      <a href="index.html#about">About</a>
+    </div>
+    <a class="nav-cta" href="index.html#reviews">Find Your Sauna</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">Clinical Research · Heat Therapy</div>
+    <h1>The short and long term <em>health benefits</em> of sauna heat therapy.</h1>
+    <p class="lede">A referenced summary of the evidence — acute physiological studies, an eight-week randomized trial, and prospective cohorts followed for about two decades. Citations are numbered throughout; follow them to the sources.</p>
+    <div class="mark"><span class="tick">▸</span>Evidence-first · Every claim cited or cut</div>
+  </div>
+</header>
+
+<main class="container">
+  <a class="back" href="index.html">← Back to The Sauna Protocol</a>
+
+  <h2 class="section">The case in brief</h2>
+  <p>Sauna bathing is a form of passive heat therapy with measurable cardiovascular effects. The evidence includes acute physiological studies, an eight week randomized trial and prospective cohorts followed for about two decades. Taken together, these data support regular sauna use as a valuable addition to a healthy lifestyle for many adults.</p>
+  <p>The public health relevance is substantial. An estimated 130.6 million US adults live with cardiovascular disease, including high blood pressure, or 48.9% of adults.<sup><a href="#r1">1</a></sup><sup><a href="#r2">2</a></sup> Cardiovascular disease accounted for 915,973 US deaths in 2023.<sup><a href="#r3">3</a></sup> These figures define the population with a stake in risk reduction, although sauna has not been tested across all of it.</p>
+
+  <h2 class="section">Short term effects</h2>
+  <p>During a session, heart rate and cardiac output increase and peripheral blood vessels dilate. In adults with cardiovascular risk factors, 30 minutes of sauna bathing improved arterial compliance and blood pressure in the period immediately afterward.<sup><a href="#r4">4</a></sup></p>
+  <p>Repeated exposure is associated with reduced arterial stiffness, improved endothelial function and lower systolic blood pressure.<sup><a href="#r5">5</a></sup> These are plausible pathways through which regular heat exposure could influence long term cardiovascular risk.</p>
+  <p>A randomized trial assigned 47 inactive adults with cardiovascular risk factors to exercise, exercise followed by 15 minutes of sauna, or a control group. After eight weeks, the sauna group achieved an additional systolic blood pressure reduction of 8.0 mm Hg versus the exercise-only group (95% CI: -14.6 to -1.4 mm Hg). It also showed greater improvements in oxygen consumption and total cholesterol.<sup><a href="#r6">6</a></sup></p>
+
+  <h2 class="section">Long term outcomes</h2>
+  <p>The long term mortality findings are striking. Among 2,315 middle-aged Finnish men, sauna use 2 to 3 times weekly was associated with 24 percent lower all-cause mortality, and 4 to 7 times with 40 percent lower, compared with once weekly use.<sup><a href="#r7">7</a></sup></p>
+  <p>The most frequent users also had a lower risk of sudden cardiac death, with an adjusted hazard ratio of 0.37 (95% CI, 0.18 to 0.75).<sup><a href="#r7">7</a></sup> A subsequent cohort including men and women also linked sauna bathing with lower cardiovascular mortality.<sup><a href="#r8">8</a></sup></p>
+  <p>Brain health is another promising area. Sauna use 4 to 7 times weekly was associated with 66 percent lower risk of dementia and 65 percent lower risk of Alzheimer’s disease compared with once weekly use.<sup><a href="#r9">9</a></sup> This finding comes from a male Finnish cohort and warrants confirmation in broader populations.</p>
+
+  <h2 class="section">Interpretation and practice</h2>
+  <p>The strength of evidence differs by outcome. Short term vascular effects are supported by experimental data, and combined exercise and sauna has encouraging randomized evidence. Mortality and dementia findings are observational, so they cannot establish that sauna caused the lower risk. Larger and longer trials are needed.</p>
+  <p>The current evidence makes a favorable case for starting. A practical approach is brief sessions two or three times weekly, with gradual progression, adequate hydration and no alcohol. Seek medical clearance if you are pregnant, take blood pressure medication or have heart disease. Do not use a sauna with severe aortic stenosis, unstable angina pectoris, or a recent myocardial infarction.<sup><a href="#r10">10</a></sup> Sauna should complement exercise and prescribed care, not replace them.</p>
+
+  <div class="callout">
+    <div class="icon">⚠️</div>
+    <div>
+      <h3>Not medical advice</h3>
+      <p>This is a summary of published evidence, not personalized medical guidance. Talk to your physician before starting a new heat therapy routine, especially if you have cardiovascular, respiratory, or circulatory concerns.</p>
+    </div>
+  </div>
+
+  <h2 class="section">References</h2>
+  <ol class="refs">
+    <li id="r1"><a href="https://www.heart.org/-/media/PHD-Files-2/Science-News/2/2026-Heart-and-Stroke-Stat-Update/2026-AHA-Statistics-Overview-PDF.pdf?sc_lang=en" target="_blank" rel="noopener">American Heart Association. 2026 Statistics Overview.</a></li>
+    <li id="r2"><a href="https://www.heart.org/-/media/PHD-Files-2/Science-News/2/2026-Heart-and-Stroke-Stat-Update/Translations/English/2026-Stats-Update-Fact-Sheet-US-Hispanic_Latino-Ethnicity-and-CVD_final.pdf?sc_lang=en" target="_blank" rel="noopener">American Heart Association. 2026 fact sheet, US Hispanic/Latino adults (includes all-adult figures).</a></li>
+    <li id="r3"><a href="https://www.heart.org/-/media/PHD-Files-2/Science-News/2/2026-Heart-and-Stroke-Stat-Update/At-A-Glance/2026-Stats-Update-Fact-Sheet-At-A-Glance-Statistics_final.pdf?sc_lang=en" target="_blank" rel="noopener">American Heart Association. 2026 At-a-Glance fact sheet.</a></li>
+    <li id="r4"><a href="https://jyx.jyu.fi/jyx/Record/jyx_123456789_86642?locale-attribute=fi" target="_blank" rel="noopener">Lee E. Sauna bathing and cardiovascular function (doctoral research summary). University of Jyväskylä.</a></li>
+    <li id="r5"><a href="https://www.mayoclinicproceedings.org/article/S0025-6196(23)00008-3/fulltext" target="_blank" rel="noopener">Finnish sauna and lifestyle factors: a review of the evidence. Mayo Clinic Proceedings.</a></li>
+    <li id="r6"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9394774/" target="_blank" rel="noopener">Lee E et al. Sauna bathing with exercise: randomized controlled trial. Am J Physiol, 2022.</a></li>
+    <li id="r7"><a href="https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2130724" target="_blank" rel="noopener">Laukkanen T et al. Sauna bathing and fatal cardiovascular and all-cause mortality. JAMA Intern Med, 2015.</a></li>
+    <li id="r8"><a href="https://link.springer.com/article/10.1186/s12916-018-1198-0" target="_blank" rel="noopener">Sauna bathing and cardiovascular mortality in men and women. BMC Medicine, 2018.</a></li>
+    <li id="r9"><a href="https://www.semanticscholar.org/paper/Sauna-bathing-is-inversely-associated-with-dementia-Laukkanen-Kunutsor/6a4747bbc11dbba3c0ecdd66dfc50d1be4f819d0" target="_blank" rel="noopener">Laukkanen T et al. Sauna bathing, dementia and Alzheimer’s disease. Age and Ageing, 2017.</a></li>
+    <li id="r10"><a href="https://www.madinamerica.com/2017/01/sauna-bathing-reduces-risk-dementia-alzheimers-disease/" target="_blank" rel="noopener">Summary of the 2017 dementia study, including contraindications. Mad in America.</a></li>
+  </ol>
+</main>
+
+<div class="container">
+  <p class="disclaimer">Some links on this page are affiliate links. We may earn a commission at no extra cost to you. Prices and availability are subject to change. This content is for informational purposes only and is not medical advice.</p>
+</div>
+
+<footer>
+  <div class="container">
+    <span>© 2026 The Sauna Protocol</span>
+    <span>Infrared · Traditional · Science</span>
+  </div>
+</footer>
+
+</body>
+</html>
