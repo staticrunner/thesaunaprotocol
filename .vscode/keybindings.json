@@ -1,0 +1,8 @@
+[
+  {
+    "key": "cmd+shift+s",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Git: Commit & Push",
+    "when": "editorTextFocus"
+  }
+]
