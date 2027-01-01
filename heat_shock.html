@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heat-shock proteins &amp; longevity — The Sauna Protocol</title>
+  <meta name="description" content="What sauna may do at the cellular level, and where the longevity claims run ahead. Evidence review with 4 peer-reviewed references.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. Design Tokens & Theme Variables
+       ========================================================================== */
+    :root {
+      --bg: #141210;
+      --surface: #1d1b19;
+      --surface-elevated: #262320;
+      --obsidian: #141210;
+      --obsidian-2: #1a1816;
+      --footer-bg: #0f0e0d;
+      --ink: #f5f2ed;
+      --muted: #a39e93;
+      --line: #332f2b;
+      --line-dark: rgba(255, 255, 255, 0.06);
+      --accent: #ff4f1a;
+      --accent-hover: #ff6a3d;
+      --accent-soft: rgba(255, 79, 26, 0.12);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --header-h: 76px;
+      --max-w: 1200px;
+      --font-sans: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --transition: 0.22s ease;
+    }
+
+    /* ==========================================================================
+       2. Base Reset & Typography
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 28px);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Thin vibrant orange reading progress bar */
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+      z-index: 1200;
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       3. Sticky Header & Navigation
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      background: rgba(20, 18, 16, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* Brand mark "S" in a rounded orange square/box with the orange corner dot */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--accent);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .brand-mark::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-hover);
+      box-shadow: 0 0 0 2px var(--obsidian);
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 2px;
+      position: relative;
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--ink);
+    }
+
+    .nav-link.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .btn-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Mobile menu button */
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+
+    .menu-toggle svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Mobile drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      background: var(--obsidian);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 24px 28px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .mobile-menu.is-open {
+      display: flex;
+    }
+
+    .mobile-menu a.nav-link {
+      font-size: 1rem;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mobile-menu .btn-cta {
+      margin-top: 12px;
+      justify-content: center;
+      padding: 13px 20px;
+    }
+
+    /* ==========================================================================
+       4. Article Hero & 4-Column Key Stats Strip
+       ========================================================================== */
+    .article-hero {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(255, 79, 26, 0.14) 0%, rgba(255, 79, 26, 0) 48%),
+        var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 72px 0 0;
+    }
+
+    .hero-inner {
+      max-width: 860px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: clamp(1.02rem, 1.6vw, 1.2rem);
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px 28px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-bottom: 44px;
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* 4-column Key Stats Strip */
+    .stats-strip {
+      background: var(--obsidian);
+      border-top: 1px solid var(--line);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-card {
+      padding: 28px 24px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-card:first-child {
+      padding-left: 0;
+    }
+
+    .stat-card:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .stat-value {
+      font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .stat-value span {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       5. Two-Column Editorial Article Layout
+       ========================================================================== */
+    .article-shell {
+      padding: 64px 0 88px;
+    }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* Sticky Table of Contents (Left Column) */
+    .toc-sidebar {
+      position: sticky;
+      top: calc(var(--header-h) + 32px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .toc-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-left: 2px solid transparent;
+    }
+
+    .toc-link:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .toc-link.is-active {
+      color: var(--ink);
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toc-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 18px;
+    }
+
+    .toc-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .toc-back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .toc-back-home:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Editorial Column (Right) */
+    .article-body {
+      max-width: 760px;
+    }
+
+    .article-section {
+      padding-bottom: 44px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: calc(var(--header-h) + 28px);
+    }
+
+    .article-section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .article-section h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 18px;
+      line-height: 1.25;
+    }
+
+    .article-section p {
+      font-size: 1.03rem;
+      line-height: 1.78;
+      color: #e4dfd8;
+      margin-bottom: 18px;
+    }
+
+    .article-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Numbered superscript citations */
+    .cite {
+      font-size: 0.74em;
+      font-weight: 700;
+      vertical-align: super;
+      line-height: 0;
+      margin: 0 1px;
+    }
+
+    .cite a {
+      color: var(--accent);
+      padding: 0 1px;
+    }
+
+    .cite a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* Styled Clinical Safety Callout Card */
+    .safety-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 24px 26px;
+      margin-top: 26px;
+    }
+
+    .safety-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .safety-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .safety-card-header h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .safety-card p {
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: var(--ink);
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       6. References Section
+       ========================================================================== */
+    .references-list {
+      counter-reset: ref-counter;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .ref-item {
+      counter-increment: ref-counter;
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+      scroll-margin-top: calc(var(--header-h) + 28px);
+    }
+
+    .ref-item::before {
+      content: "[" counter(ref-counter) "]";
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 1px;
+    }
+
+    .ref-item.is-highlighted {
+      border-color: var(--accent);
+      background: rgba(255, 79, 26, 0.1);
+      box-shadow: 0 0 0 2px rgba(255, 79, 26, 0.3);
+    }
+
+    .ref-text {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #e4dfd8;
+    }
+
+    .ref-text a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 79, 26, 0.55);
+      text-underline-offset: 3px;
+    }
+
+    .ref-text a:hover {
+      color: var(--accent-hover);
+      text-decoration-color: var(--accent-hover);
+    }
+
+    .ref-back-top {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .ref-back-top:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* ==========================================================================
+       7. Footer (#0f0e0d)
+       ========================================================================== */
+    .site-footer {
+      background: var(--footer-bg);
+      border-top: 1px solid var(--line);
+      padding: 56px 0 36px;
+      color: var(--muted);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .footer-brand-desc {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 380px;
+      margin-top: 14px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col a {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-disclaimer {
+      max-width: 680px;
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       8. Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat-card {
+        padding: 22px 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat-card:first-child {
+        padding-left: 20px;
+      }
+
+      .stat-card:nth-child(2n) {
+        border-right: none;
+      }
+
+      .stat-card:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+
+      .article-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .toc-sidebar {
+        position: static;
+      }
+
+      .toc-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .toc-link {
+        border-left: none;
+        border: 1px solid var(--line);
+        padding: 7px 12px;
+      }
+
+      .toc-link.is-active {
+        border-color: var(--accent);
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-desktop {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .article-hero {
+        padding-top: 52px;
+      }
+
+      .ref-item {
+        grid-template-columns: 30px 1fr;
+      }
+
+      .ref-back-top {
+        display: none;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-card {
+        border-right: none;
+        padding: 18px 0;
+      }
+
+      .stat-card:first-child {
+        padding-left: 0;
+      }
+
+      .stat-card:nth-last-child(2) {
+        border-bottom: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="The Sauna Protocol Home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>The Sauna Protocol</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="research.html" class="nav-link">Research</a></li>
+          <li><a href="cortisol.html" class="nav-link">Cortisol</a></li>
+          <li><a href="hsp-longevity.html" class="nav-link is-active" aria-current="page">Longevity</a></li>
+          <li><a href="index.html#protocols" class="nav-link">Protocol</a></li>
+        </ul>
+        <a href="index.html#finder" class="btn-cta">Find your sauna ↗</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="research.html" class="nav-link">Research</a>
+    <a href="cortisol.html" class="nav-link">Cortisol</a>
+    <a href="hsp-longevity.html" class="nav-link is-active" aria-current="page">Longevity</a>
+    <a href="index.html#protocols" class="nav-link">Protocol</a>
+    <a href="index.html#finder" class="btn-cta">Find your sauna ↗</a>
+  </div>
+
+  <main>
+    <!-- Article Hero Section -->
+    <section class="article-hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="eyebrow">Cellular Biology &amp; Aging</div>
+          <h1 class="hero-title">Heat-shock proteins &amp; <em>longevity</em></h1>
+          <p class="hero-lead">
+            What sauna may do at the cellular level, and where the longevity claims run ahead.
+          </p>
+          <div class="hero-meta-row">
+            <span class="hero-meta-item"><span class="hero-meta-dot"></span>4 References</span>
+            <span class="hero-meta-item">Evidence Review</span>
+            <span class="hero-meta-item">3 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Column Key Stats Strip -->
+      <div class="stats-strip">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value">40<span>°C</span></div>
+              <div class="stat-label">1-hr immersion raised HSP70</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">40<span>%</span></div>
+              <div class="stat-label">Lower all-cause mortality (4–7x/wk)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">HspB1</div>
+              <div class="stat-label">Extended lifespan in C. elegans</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">4</div>
+              <div class="stat-label">Peer-reviewed citations</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Editorial Layout -->
+    <div class="article-shell">
+      <div class="container">
+        <div class="article-grid">
+          <!-- Left Sticky Table of Contents -->
+          <aside class="toc-sidebar" aria-label="Article sections">
+            <div class="toc-title">On this page</div>
+            <nav>
+              <ul class="toc-list">
+                <li><a href="#cellular-response" class="toc-link is-active"><span class="toc-num">01</span>The cellular response</a></li>
+                <li><a href="#longevity-researchers" class="toc-link"><span class="toc-num">02</span>Why longevity researchers care</a></li>
+                <li><a href="#evidence-stops" class="toc-link"><span class="toc-num">03</span>Where the evidence stops</a></li>
+                <li><a href="#grounded-case" class="toc-link"><span class="toc-num">04</span>A grounded case for sauna</a></li>
+                <li><a href="#references" class="toc-link"><span class="toc-num">05</span>References</a></li>
+              </ul>
+            </nav>
+            <div class="toc-footer">
+              Part of <strong>The Sauna Protocol</strong> research library.
+              <div>
+                <a href="cortisol.html" class="toc-back-home">← Read Stress &amp; Cortisol</a>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Editorial Article Column -->
+          <article class="article-body">
+            <!-- Section 1: The cellular response -->
+            <section class="article-section" id="cellular-response">
+              <div class="section-kicker">Section 01</div>
+              <h2>The cellular response</h2>
+              <p>Heat-shock proteins are part of the cell’s protein maintenance system. They help proteins fold correctly, limit aggregation and support the response to damage. Heat is one trigger for their production, which gives sauna research a credible cellular mechanism to investigate.<sup class="cite"><a href="#r1" data-ref="r1">[1]</a></sup></p>
+              <p>Human studies show that passive heating can activate this response. In one experiment, waist-down immersion in 40°C water for one hour increased HSP70.<sup class="cite"><a href="#r1" data-ref="r1">[1]</a></sup> This was hot water rather than sauna, so it supports the effect of heat without defining a sauna dose.</p>
+              <p>The response is not identical under every protocol. Studies of acute hot water immersion have reported increases in several heat-shock proteins, while others found no change.<sup class="cite"><a href="#r2" data-ref="r2">[2]</a></sup> Temperature, duration, tissue sampled, measurement timing and prior adaptation can matter.</p>
+            </section>
+
+            <!-- Section 2: Why longevity researchers care -->
+            <section class="article-section" id="longevity-researchers">
+              <div class="section-kicker">Section 02</div>
+              <h2>Why longevity researchers care</h2>
+              <p>Protein damage and aggregation are relevant to aging and neurodegenerative disease. Heat-shock proteins are therefore a logical target for research into how cells preserve function under stress.<sup class="cite"><a href="#r1" data-ref="r1">[1]</a></sup></p>
+              <p>Experimental biology adds support. In the roundworm C. elegans, increasing expression of a naked mole-rat heat-shock protein, HspB1, extended lifespan and improved stress resistance.<sup class="cite"><a href="#r3" data-ref="r3">[3]</a></sup> This shows that a specific protein can influence longevity in that model. It does not show that a sauna session extends human life.</p>
+            </section>
+
+            <!-- Section 3: Where the evidence stops -->
+            <section class="article-section" id="evidence-stops">
+              <div class="section-kicker">Section 03</div>
+              <h2>Where the evidence stops</h2>
+              <p>Finnish cohort data provide the human longevity signal. Men using a sauna 4 to 7 times weekly had 40 percent lower all-cause mortality than once-weekly users over long-term follow-up.<sup class="cite"><a href="#r4" data-ref="r4">[4]</a></sup> This is a meaningful association, consistent with a potential health benefit.</p>
+              <p>That study did not establish that heat-shock proteins produced the mortality difference. Cardiovascular effects, baseline health and other characteristics of frequent bathers may contribute. Connecting a biological mechanism to a population outcome requires evidence that follows both in the same people.</p>
+              <p>The chain to be tested is clear: a defined sauna protocol changes heat-shock proteins in relevant tissues, those changes persist with repeated use, and they predict better health. Controlled trials also need to measure clinical outcomes. A temporary rise in one biomarker is not a measure of biological age.</p>
+            </section>
+
+            <!-- Section 4: A grounded case for sauna -->
+            <section class="article-section" id="grounded-case">
+              <div class="section-kicker">Section 04</div>
+              <h2>A grounded case for sauna</h2>
+              <p>The cellular findings make sauna scientifically interesting, and the cohort findings make it worth serious attention. Together with vascular research, they support including sauna in a healthy lifestyle for many adults. They do not support promising extra years or a particular protein response.</p>
+
+              <!-- Styled Clinical Safety Callout Card -->
+              <div class="safety-card" role="note" aria-label="Clinical safety and contraindications">
+                <div class="safety-card-header">
+                  <div class="safety-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 9v4"></path>
+                      <path d="M12 17h.01"></path>
+                      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    </svg>
+                  </div>
+                  <h3>Clinical Safety &amp; Contraindications</h3>
+                </div>
+                <p>Start with brief, comfortable sessions and build gradually. Hydrate, avoid alcohol and leave if you feel dizzy. Seek medical clearance if you are pregnant, take blood pressure medication or have heart disease. Do not use a sauna with unstable angina, severe aortic stenosis or a recent heart attack. Keep exercise, sleep, nutrition and medical care at the foundation.</p>
+              </div>
+            </section>
+
+            <!-- Section 5: References -->
+            <section class="article-section" id="references">
+              <div class="section-kicker">Section 05</div>
+              <h2>References</h2>
+              <ol class="references-list">
+                <li class="ref-item" id="r1">
+                  <div class="ref-text">
+                    <a href="https://www.sciencedirect.com/science/article/pii/S0531556521002916" target="_blank" rel="noopener">Patrick RP, Johnson TL. Sauna use as a lifestyle practice to extend healthspan. Experimental Gerontology, 2021.</a>
+                  </div>
+                  <a href="#top" class="ref-back-top">Top ↑</a>
+                </li>
+                <li class="ref-item" id="r2">
+                  <div class="ref-text">
+                    <a href="https://clinicaltrials.gov/study/NCT05622747" target="_blank" rel="noopener">Acute passive heating in healthy older adults (study registration and background).</a>
+                  </div>
+                  <a href="#top" class="ref-back-top">Top ↑</a>
+                </li>
+                <li class="ref-item" id="r3">
+                  <div class="ref-text">
+                    <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8824566/" target="_blank" rel="noopener">HspB1 overexpression improves life span and stress resistance in an invertebrate model.</a>
+                  </div>
+                  <a href="#top" class="ref-back-top">Top ↑</a>
+                </li>
+                <li class="ref-item" id="r4">
+                  <div class="ref-text">
+                    <a href="https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2130724" target="_blank" rel="noopener">Laukkanen T et al. Sauna bathing and mortality. JAMA Intern Med, 2015.</a>
+                  </div>
+                  <a href="#top" class="ref-back-top">Top ↑</a>
+                </li>
+              </ol>
+            </section>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer (#0f0e0d) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="index.html" class="brand">
+            <span class="brand-mark" aria-hidden="true">S</span>
+            <span>The Sauna Protocol</span>
+          </a>
+          <p class="footer-brand-desc">
+            Evidence-based guidance on passive heat therapy, sauna modalities, and practical protocols for cardiovascular and long-term health.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="cortisol.html">Cortisol</a></li>
+            <li><a href="hsp-longevity.html">Longevity</a></li>
+            <li><a href="index.html#protocols">Protocol</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>On This Page</h4>
+          <ul>
+            <li><a href="#cellular-response">The cellular response</a></li>
+            <li><a href="#longevity-researchers">Why longevity researchers care</a></li>
+            <li><a href="#evidence-stops">Where the evidence stops</a></li>
+            <li><a href="#references">References</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-disclaimer">
+          Medical Disclaimer: Content on The Sauna Protocol is for informational and educational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider before beginning heat therapy.
+        </p>
+        <p>&copy; 2027 The Sauna Protocol. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Mobile Navigation Toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function () {
+          const isOpen = mobileMenu.classList.toggle('is-open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+          mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.remove('is-open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            mobileMenu.setAttribute('aria-hidden', 'true');
+          });
+        });
+      }
+
+      // 2. Reading Progress Bar
+      const progressBar = document.getElementById('readingProgress');
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        if (progressBar) {
+          progressBar.style.width = pct + '%';
+        }
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // 3. Active Table of Contents Highlight on Scroll
+      const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+      const sections = tocLinks
+        .map(function (link) {
+          const id = link.getAttribute('href').slice(1);
+          return document.getElementById(id);
+        })
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                tocLinks.forEach(function (link) {
+                  link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+                });
+              }
+            });
+          },
+          { rootMargin: '-18% 0px -65% 0px', threshold: 0 }
+        );
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // 4. Citation Click Highlight Pulse on Target Reference
+      let highlightTimer = null;
+      document.querySelectorAll('.cite a[data-ref]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          const refId = link.getAttribute('data-ref');
+          const target = document.getElementById(refId);
+          if (!target) return;
+
+          document.querySelectorAll('.ref-item.is-highlighted').forEach(function (el) {
+            el.classList.remove('is-highlighted');
+          });
+          target.classList.add('is-highlighted');
+
+          clearTimeout(highlightTimer);
+          highlightTimer = setTimeout(function () {
+            target.classList.remove('is-highlighted');
+          }, 2800);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
